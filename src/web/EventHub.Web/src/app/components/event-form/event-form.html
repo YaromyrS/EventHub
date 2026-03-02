@@ -1,0 +1,118 @@
+<div class="event-form-container">
+  <h2>Create Event</h2>
+
+  @if (initializing()) {
+    <div class="initializing-state" role="status" aria-live="polite">
+      <span class="spinner"></span>
+      <span>Preparing form...</span>
+    </div>
+  } @else {
+
+  <!-- Success notification -->
+  @if (successMessage()) {
+    <div class="alert alert-success" role="alert" aria-live="polite">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <!-- Error notification -->
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert" aria-live="assertive">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <!-- User ID -->
+    <div class="form-group">
+      <label for="userId">User ID <span class="required">*</span></label>
+      <input
+        id="userId"
+        type="text"
+        formControlName="userId"
+        placeholder="Enter user identifier"
+        [attr.aria-invalid]="userId.touched && userId.invalid"
+        [attr.aria-describedby]="userId.touched && userId.errors ? 'userId-error' : null"
+        [class.is-invalid]="userId.touched && userId.invalid" />
+      @if (userId.touched && userId.errors) {
+        <div class="field-error" id="userId-error">
+          @if (userId.errors['required']) {
+            <span>User ID is required</span>
+          }
+          @if (userId.errors['blank']) {
+            <span>User ID cannot be blank</span>
+          }
+          @if (userId.errors['maxlength']) {
+            <span>User ID must be at most 200 characters</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Event Type -->
+    <div class="form-group">
+      <label for="type">Event Type <span class="required">*</span></label>
+      <select
+        id="type"
+        formControlName="type"
+        [attr.aria-invalid]="type.touched && type.invalid"
+        [attr.aria-describedby]="type.touched && type.errors ? 'type-error' : null"
+        [class.is-invalid]="type.touched && type.invalid">
+        <option value="" disabled>Select event type</option>
+        @for (t of eventTypes; track t) {
+          <option [value]="t">{{ getEventTypeLabel(t) }}</option>
+        }
+      </select>
+      @if (type.touched && type.errors) {
+        <div class="field-error" id="type-error">
+          @if (type.errors['required']) {
+            <span>Event type is required</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description <span class="required">*</span></label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Describe the event"
+        rows="4"
+        [attr.aria-invalid]="description.touched && description.invalid"
+        [attr.aria-describedby]="description.touched && description.errors ? 'description-error' : null"
+        [class.is-invalid]="description.touched && description.invalid">
+      </textarea>
+      @if (description.touched && description.errors) {
+        <div class="field-error" id="description-error">
+          @if (description.errors['required']) {
+            <span>Description is required</span>
+          }
+          @if (description.errors['blank']) {
+            <span>Description cannot be blank</span>
+          }
+          @if (description.errors['maxlength']) {
+            <span>Description must be at most 2000 characters</span>
+          }
+        </div>
+      }
+      <div class="char-count">
+        {{ description.value?.length || 0 }} / 2000
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      class="btn btn-submit"
+      [disabled]="form.invalid || submitting()">
+      @if (submitting()) {
+        <span class="spinner"></span> Submitting...
+      } @else {
+        Create Event
+      }
+    </button>
+  </form>
+  }
+</div>

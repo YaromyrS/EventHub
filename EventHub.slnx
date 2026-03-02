@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/api/">
+    <Project Path="src/api/EventHub.Api/EventHub.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/functions/">
+    <Project Path="src/functions/EventHub.Functions/EventHub.Functions.csproj" />
+  </Folder>
+  <Folder Name="/src/shared/">
+    <Project Path="src/shared/EventHub.Shared/EventHub.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/tests/">
+    <Project Path="src/tests/EventHub.Backend.Tests/EventHub.Backend.Tests.csproj" />
+  </Folder>
+</Solution>

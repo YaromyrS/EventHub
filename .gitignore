@@ -1,0 +1,55 @@
+# EventHub
+
+## Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## .NET
+*.user
+*.suo
+*.cache
+*.docstates
+*.userprefs
+.vs/
+
+## Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+## Azure Functions
+local.settings.json
+
+## IDE
+.idea/
+*.swp
+*.swo
+*~
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Environment
+.env
+.env.local
+*.env
+
+## BMAD output (keep tracked but ignore temp)
+_bmad-output/**/*.tmp
+
+_bmad/
+
+.agent/
+
+.claude/
+
+.github/
+
+.vscode/

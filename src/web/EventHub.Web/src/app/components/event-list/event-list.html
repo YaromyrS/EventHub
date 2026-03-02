@@ -1,0 +1,136 @@
+<div class="event-list-container">
+  <h2>Events</h2>
+
+  <!-- Filters -->
+  <div class="filters-panel">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label for="typeFilter">Event Type</label>
+        <select
+          id="typeFilter"
+          [ngModel]="filterType()"
+          (ngModelChange)="onTypeChange($event)">
+          <option value="">All Types</option>
+          @for (type of eventTypes; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="userIdFilter">User ID</label>
+        <input
+          id="userIdFilter"
+          type="text"
+          placeholder="Filter by User ID"
+          [ngModel]="filterUserId()"
+          (ngModelChange)="onUserIdChange($event)" />
+      </div>
+
+      <div class="filter-group">
+        <label for="fromDate">From Date</label>
+        <input
+          id="fromDate"
+          type="datetime-local"
+          [ngModel]="filterFromDate()"
+          (ngModelChange)="onFromDateChange($event)" />
+      </div>
+
+      <div class="filter-group">
+        <label for="toDate">To Date</label>
+        <input
+          id="toDate"
+          type="datetime-local"
+          [ngModel]="filterToDate()"
+          (ngModelChange)="onToDateChange($event)" />
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="btn btn-primary" (click)="applyFilters()">Apply Filters</button>
+      <button class="btn btn-secondary" (click)="clearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <!-- Error message -->
+  @if (error()) {
+    <div class="error-banner">
+      {{ error() }}
+      <button class="btn-retry" (click)="loadEvents()">Retry</button>
+    </div>
+  }
+
+  <!-- Loading indicator -->
+  @if (loading()) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <span>Loading events...</span>
+    </div>
+  }
+
+  <!-- Events table -->
+  @if (!loading()) {
+    <div class="table-wrapper">
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th class="sortable" (click)="sort('userId')">
+              User ID <span class="sort-icon">{{ getSortIcon('userId') }}</span>
+            </th>
+            <th class="sortable" (click)="sort('type')">
+              Type <span class="sort-icon">{{ getSortIcon('type') }}</span>
+            </th>
+            <th>Description</th>
+            <th class="sortable" (click)="sort('createdAt')">
+              Created At <span class="sort-icon">{{ getSortIcon('createdAt') }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (event of events(); track event.id) {
+            <tr>
+              <td>{{ event.id }}</td>
+              <td>{{ event.userId }}</td>
+              <td>
+                <span class="badge badge-{{ event.type.toLowerCase() }}">{{ event.type }}</span>
+              </td>
+              <td class="desc-cell">{{ event.description }}</td>
+              <td>{{ formatDate(event.createdAt) }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">No events found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (totalCount() > 0) {
+      <div class="pagination">
+        <div class="pagination-info">
+          Showing {{ (page() - 1) * pageSize() + 1 }} – {{ page() * pageSize() > totalCount() ? totalCount() : page() * pageSize() }} of {{ totalCount() }}
+        </div>
+
+        <div class="pagination-controls">
+          <button class="btn-page" [disabled]="page() === 1" (click)="goToPage(1)">«</button>
+          <button class="btn-page" [disabled]="page() === 1" (click)="goToPage(page() - 1)">‹</button>
+          <span class="page-indicator">Page {{ page() }} of {{ totalPages() }}</span>
+          <button class="btn-page" [disabled]="page() === totalPages()" (click)="goToPage(page() + 1)">›</button>
+          <button class="btn-page" [disabled]="page() === totalPages()" (click)="goToPage(totalPages())">»</button>
+        </div>
+
+        <div class="page-size-selector">
+          <label for="pageSize">Per page:</label>
+          <select id="pageSize" [ngModel]="pageSize()" (ngModelChange)="onPageSizeChange($event)">
+            @for (size of pageSizeOptions; track size) {
+              <option [value]="size">{{ size }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    }
+  }
+</div>
